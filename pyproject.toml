@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gomoku-exp"
+version = "1.0.0"
+description = "Image-text memory composition and convergence toward equilibrium in LLM Gomoku agents"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "pillow>=10.1", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gomoku-exp = "gomoku_exp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

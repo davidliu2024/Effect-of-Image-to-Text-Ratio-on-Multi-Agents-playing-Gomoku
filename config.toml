@@ -1,0 +1,39 @@
+# Settings for the Gomoku memory-composition experiment (see docs/proposal_final.md).
+# Set mock = true (or pass --mock) to test everything without API calls.
+mock = false
+
+[model]
+provider = "anthropic"
+model = "claude-opus-4-8"
+thinking = "off"              # proposal: thinking off. If your Pi version rejects "off", try "minimal".
+timeout = 120                 # seconds per Pi call
+max_infra_retries = 3         # retries when Pi itself fails (network, auth); not illegal moves
+retry_backoff_seconds = 10
+allow_reasoning_text = true   # accept up to ~3 sentences of reasoning before the JSON answer
+log_reply_chars = 2000        # keep this much of each raw reply in moves.jsonl
+
+[experiment]
+name = "main"
+seed = "gomoku-2026"
+k_slots = 4
+stone_cap = 40
+n_learning_games = 4
+n_eval_games = 4              # per agent, against the bot
+n_baseline_games = 8
+replicates = 2
+h_rules = ["text", "mixed", "image"]   # 0%, 50%, 100% image slots
+r_rules = ["total", "detail"]          # R-Total, R-Detail
+image_size = 512
+perception_boards = 10
+bot_random_rate = 0.25         # 0 = full-strength bot. Raise (e.g. 0.3) only if the pilot shows the bot wins every game.
+openings_file = "data/openings.json"
+output_dir = "runs"
+
+[pricing]                     # USD per 1M tokens (Opus 4.8); used only for estimates
+input = 5.0
+cached_input = 0.50
+cache_write = 6.25
+output = 25.0
+chars_per_token = 4.0
+tokens_per_image = 350
+cached_fraction = 0.75

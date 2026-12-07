@@ -1,0 +1,7 @@
+# Python 3.12 (tested target: 3.12.16), pip 26.2.2
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pillow>=10.1
+matplotlib>=3.8
+pytest>=8.0

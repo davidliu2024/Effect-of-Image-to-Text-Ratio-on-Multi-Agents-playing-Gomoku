@@ -1,0 +1,17 @@
+{
+  "notes": "Each opening is [Black stone, White stone], placed before the players move. Evaluation openings (adjacent White replies) are never used in learning; learning openings use White replies at distance 2. Check by hand that each is balanced before the main run, and replace any you consider lopsided. The two lists must not overlap.",
+  "eval": [
+    ["H8", "I8"],
+    ["H8", "I9"]
+  ],
+  "learning": [
+    ["H8", "J8"],
+    ["H8", "J9"],
+    ["H8", "J10"],
+    ["H8", "H10"],
+    ["G7", "I8"],
+    ["G8", "I10"],
+    ["H7", "J8"],
+    ["G9", "I8"]
+  ]
+}
